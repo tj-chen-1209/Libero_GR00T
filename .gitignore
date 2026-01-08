@@ -5,6 +5,39 @@
 /examples/LIBERO/libero_object_no_noops_1.0.0_lerobot/
 /examples/LIBERO/libero_spatial_no_noops_1.0.0_lerobot/
 
+# All datasets (generic patterns)
+**/dataset/
+**/datasets/
+*.hdf5
+*.h5
+*.parquet
+*.arrow
+
+# Model checkpoints and weights
+**/checkpoints/
+**/checkpoint-*/
+checkpoint-*
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.bin
+model.safetensors
+pytorch_model.bin
+
+# Shared data directory
+/share_data/
+**/share_data/
+share_data
+
+# Large media files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.gif
+*.webm
+
 # UV lock file
 uv.lock
 
