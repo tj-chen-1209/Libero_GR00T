@@ -14,12 +14,12 @@ You can also override configuration parameters:
 
 import argparse
 import csv
+from datetime import datetime
 import os
+from pathlib import Path
 import subprocess
 import sys
 import time
-from datetime import datetime
-from pathlib import Path
 
 import yaml
 
