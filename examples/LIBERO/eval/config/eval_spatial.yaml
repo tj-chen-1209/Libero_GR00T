@@ -1,0 +1,44 @@
+# LIBERO Spatial Evaluation Configuration
+
+# Model checkpoint configuration
+checkpoint:
+  path: "examples/LIBERO/checkpoints/libero_spatial_20260104_000836/checkpoint-20000"
+  embodiment_tag: "LIBERO_PANDA"
+
+# Server configuration
+server:
+  host: "127.0.0.1"
+  port: 5555
+  use_sim_policy_wrapper: true
+  gpu_ids: "0"  # GPU device IDs (e.g., "0", "0,1", or "1,2,3")
+
+# Evaluation parameters
+evaluation:
+  n_episodes: 20  # Number of episodes per task
+  max_episode_steps: 720
+  n_action_steps: 8
+  n_envs: 5  # Parallel environments
+
+# Task suite
+task_suite: "libero_spatial"
+
+# Task list (all 10 spatial tasks)
+tasks:
+  - "libero_sim/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+  - "libero_sim/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+
+# Output configuration
+output:
+  results_dir: "examples/LIBERO/eval/out"
+  save_videos: true  # Whether to save videos
+  n_videos_per_task: 3  # Number of videos to save per task (0 = all episodes)
+  log_file: "spatial_eval.log"
+

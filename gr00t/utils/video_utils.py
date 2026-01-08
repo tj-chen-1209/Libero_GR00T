@@ -289,6 +289,34 @@ def get_frames_by_indices(
         cap.release()
         frames = np.array(frames)
         return frames
+    elif video_backend == "pyav":
+        container = av.open(video_path)
+        stream = container.streams.video[0]
+        
+        # Convert indices to set for O(1) lookup
+        indices_set = set(indices)
+        max_index = max(indices)
+        
+        frames_dict = {}
+        frame_idx = 0
+        
+        # Decode frames sequentially
+        for frame in container.decode(video=0):
+            if frame_idx in indices_set:
+                frames_dict[frame_idx] = frame.to_ndarray(format="rgb24")
+                # Early exit if we've collected all needed frames
+                if len(frames_dict) == len(indices_set):
+                    break
+            frame_idx += 1
+            # Early exit if we've passed the maximum index
+            if frame_idx > max_index:
+                break
+        
+        container.close()
+        
+        # Return frames in the order specified by indices
+        frames = [frames_dict[idx] for idx in indices]
+        return np.array(frames)
     else:
         raise NotImplementedError
 

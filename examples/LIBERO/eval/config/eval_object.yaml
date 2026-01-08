@@ -1,0 +1,44 @@
+# LIBERO Object Evaluation Configuration
+
+# Model checkpoint configuration
+checkpoint:
+  path: "examples/LIBERO/checkpoints/libero_object_20260104_145418/checkpoint-20000"
+  embodiment_tag: "LIBERO_PANDA"
+
+# Server configuration
+server:
+  host: "127.0.0.1"
+  port: 5555
+  use_sim_policy_wrapper: true
+  gpu_ids: "0"  # GPU device IDs (e.g., "0", "0,1", or "1,2,3")
+
+# Evaluation parameters
+evaluation:
+  n_episodes: 20  # Number of episodes per task
+  max_episode_steps: 720
+  n_action_steps: 8
+  n_envs: 5  # Parallel environments
+
+# Task suite
+task_suite: "libero_object"
+
+# Task list (all 10 object tasks)
+tasks:
+  - "libero_sim/pick_up_the_alphabet_soup_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_cream_cheese_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_salad_dressing_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_bbq_sauce_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_ketchup_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_tomato_sauce_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_butter_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_milk_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_chocolate_pudding_and_place_it_in_the_basket"
+  - "libero_sim/pick_up_the_orange_juice_and_place_it_in_the_basket"
+
+# Output configuration
+output:
+  results_dir: "examples/LIBERO/eval/out"
+  save_videos: true  # Whether to save videos
+  n_videos_per_task: 3  # Number of videos to save per task (0 = all episodes)
+  log_file: "object_eval.log"
+

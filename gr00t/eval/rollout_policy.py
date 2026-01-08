@@ -416,15 +416,27 @@ def run_gr00t_sim_policy(
     policy_client_port: int | None = None,
     n_envs: int = 8,
     n_action_steps: int = 8,
+    video_dir: str | None = None,
+    n_videos: int = 0,
 ):
     embodiment_tag = get_embodiment_tag_from_env_name(env_name)
 
-    if model_path:
-        video_dir = (
-            f"/tmp/sim_eval_videos_{model_path.split('/')[-3]}_ac{n_action_steps}_{uuid.uuid4()}"
-        )
-    else:
-        video_dir = f"/tmp/sim_eval_videos_{env_name}_ac{n_action_steps}_{uuid.uuid4()}"
+    # Determine if we should record videos
+    # If video_dir is explicitly set to empty string, don't record
+    # If n_videos is negative, don't record
+    should_record = video_dir != "" and n_videos >= 0
+    
+    if should_record and video_dir is None:
+        if model_path:
+            video_dir = (
+                f"/tmp/sim_eval_videos_{model_path.split('/')[-3]}_ac{n_action_steps}_{uuid.uuid4()}"
+            )
+        else:
+            video_dir = f"/tmp/sim_eval_videos_{env_name}_ac{n_action_steps}_{uuid.uuid4()}"
+    
+    if not should_record:
+        video_dir = None
+    
     if env_name.startswith("sim_behavior_r1_pro"):
         # BEHAVIOR sim will crash if decord is imported in video_utils.py
         video_dir = None
@@ -451,6 +463,17 @@ def run_gr00t_sim_policy(
         n_episodes=n_episodes,
         n_envs=n_envs,
     )
+    
+    # If n_videos is specified and greater than 0, keep only the first n_videos
+    if wrapper_configs.video.video_dir and n_videos > 0:
+        import glob
+        import os
+        video_files = sorted(glob.glob(os.path.join(wrapper_configs.video.video_dir, "*.mp4")))
+        if len(video_files) > n_videos:
+            print(f"Keeping only first {n_videos} videos out of {len(video_files)}")
+            for video_file in video_files[n_videos:]:
+                os.remove(video_file)
+    
     print("Video saved to: ", wrapper_configs.video.video_dir)
     return results
 
@@ -473,6 +496,8 @@ if __name__ == "__main__":
     )
     parser.add_argument("--n_envs", type=int, default=8)
     parser.add_argument("--n_action_steps", type=int, default=8)
+    parser.add_argument("--video_dir", type=str, default=None, help="Directory to save videos")
+    parser.add_argument("--n_videos", type=int, default=0, help="Number of videos to save per task (0 = all episodes)")
 
     args = parser.parse_args()
 
@@ -495,6 +520,8 @@ if __name__ == "__main__":
         policy_client_port=args.policy_client_port,
         n_envs=args.n_envs,
         n_action_steps=args.n_action_steps,
+        video_dir=args.video_dir,
+        n_videos=args.n_videos,
     )
     print("results: ", results)
     print("success rate: ", np.mean(results[1]))

@@ -1,0 +1,44 @@
+# LIBERO Goal Evaluation Configuration
+
+# Model checkpoint configuration
+checkpoint:
+  path: "examples/LIBERO/checkpoints/libero_goal_20260105_121353/checkpoint-40000"
+  embodiment_tag: "LIBERO_PANDA"
+
+# Server configuration
+server:
+  host: "127.0.0.1"
+  port: 5555
+  use_sim_policy_wrapper: true
+  gpu_ids: "1"  # GPU device IDs (e.g., "0", "0,1", or "1,2,3")
+
+# Evaluation parameters
+evaluation:
+  n_episodes: 20  # Number of episodes per task
+  max_episode_steps: 720
+  n_action_steps: 8
+  n_envs: 5  # Parallel environments
+
+# Task suite
+task_suite: "libero_goal"
+
+# Task list (all 10 goal tasks)
+tasks:
+  - "libero_sim/open_the_middle_drawer_of_the_cabinet"
+  - "libero_sim/put_the_bowl_on_the_stove"
+  - "libero_sim/put_the_wine_bottle_on_top_of_the_cabinet"
+  - "libero_sim/open_the_top_drawer_and_put_the_bowl_inside"
+  - "libero_sim/put_the_bowl_on_top_of_the_cabinet"
+  - "libero_sim/push_the_plate_to_the_front_of_the_stove"
+  - "libero_sim/put_the_cream_cheese_in_the_bowl"
+  - "libero_sim/turn_on_the_stove"
+  - "libero_sim/put_the_bowl_on_the_plate"
+  - "libero_sim/put_the_wine_bottle_on_the_rack"
+
+# Output configuration
+output:
+  results_dir: "examples/LIBERO/eval/out"
+  save_videos: true  # Whether to save videos
+  n_videos_per_task: 3  # Number of videos to save per task (0 = all episodes)
+  log_file: "goal_eval.log"
+
