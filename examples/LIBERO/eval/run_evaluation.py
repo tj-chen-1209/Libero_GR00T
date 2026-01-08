@@ -367,8 +367,8 @@ def main():
         # Start policy server
         server_process = start_policy_server(config, str(server_log))
 
-        # Wait for server to be ready
-        if not wait_for_server(config["server"]["host"], config["server"]["port"], timeout=60):
+        # Wait for server to be ready (increased timeout for model loading)
+        if not wait_for_server(config["server"]["host"], config["server"]["port"], timeout=180):
             print(f"{Colors.RED}Failed to start server. Check {server_log}{Colors.NC}")
             return 1
 
