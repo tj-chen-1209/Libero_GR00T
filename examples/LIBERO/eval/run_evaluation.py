@@ -350,11 +350,11 @@ def main():
     print(f"Total tasks: {len(config['tasks'])}")
     if save_videos:
         if n_videos_per_task == 0:
-            print(f"Video recording: Enabled (all episodes)")
+            print("Video recording: Enabled (all episodes)")
         else:
             print(f"Video recording: Enabled ({n_videos_per_task} episodes per task)")
     else:
-        print(f"Video recording: Disabled")
+        print("Video recording: Disabled")
     print(f"{Colors.BLUE}{'='*80}{Colors.NC}\n")
     
     server_process = None
@@ -413,11 +413,11 @@ def main():
 
         results = parse_results(task_results)
 
-        print(f"\nResults:")
+        print("\nResults:")
         print(f"  Total Episodes: {results['total_episodes']}")
         print(f"  Successes: {results['total_successes']}")
         print(f"  Success Rate: {results['success_rate']:.2%}")
-        print(f"\nOutput files:")
+        print("\nOutput files:")
         print(f"  CSV results: {csv_file}")
         print(f"  Detailed log: {results_file}")
         print(f"  Server log: {server_log}")

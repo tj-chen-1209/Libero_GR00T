@@ -291,7 +291,6 @@ def get_frames_by_indices(
         return frames
     elif video_backend == "pyav":
         container = av.open(video_path)
-        stream = container.streams.video[0]
         
         # Convert indices to set for O(1) lookup
         indices_set = set(indices)
