@@ -13,6 +13,55 @@
   </p>
 </div>
 
+## 🎯 Research Highlights: GR00T-N1.6 on LIBERO Benchmark
+
+> **NEW**: Comprehensive evaluation of GR00T-N1.6 on LIBERO benchmark with state-of-the-art results!
+
+### Key Results
+
+| Metric | Result | Significance |
+|--------|--------|--------------|
+| **Overall Success Rate** | **97.8%** (782/800 episodes) | 🏆 State-of-the-art performance |
+| **LIBERO Object** | **100.0%** (200/200) | ⭐ Perfect object recognition |
+| **LIBERO Spatial** | **98.5%** (197/200) | 🎯 Excellent spatial reasoning |
+| **LIBERO Goal** | **97.0%** (194/200) | 🚀 Strong goal achievement |
+| **LIBERO-10** | **95.5%** (191/200) | 💪 Robust long-horizon tasks |
+
+### What We Did
+
+Fine-tuned GR00T-N1.6 (3B parameters) on 4 LIBERO task suites (40 tasks total) using **parameter-efficient training**:
+- ✅ Only trained 40% of parameters (projector + diffusion decoder)
+- ✅ 10-30 hours training per suite on 8 GPUs
+- ✅ Outperforms published baseline by **+0.8%**
+- ✅ 31 out of 40 tasks achieved **perfect 100% success rate**
+
+### Documentation
+
+📊 **[Complete Technical Report](examples/LIBERO/GROOT_LIBERO_TECHNICAL_REPORT.md)** - Full analysis with architecture, training, and results  
+📈 **[Evaluation Report](examples/LIBERO/EVALUATION_REPORT.md)** - Detailed per-task results and failure analysis  
+🎤 **[Mentor Presentation](examples/LIBERO/MENTOR_PRESENTATION.md)** - Slide-style presentation (15 min) | [中文版](examples/LIBERO/MENTOR_PRESENTATION_ZH.md)  
+⚡ **[Quick Summary](examples/LIBERO/eval/EVALUATION_SUMMARY.md)** - One-page overview  
+🔧 **[Evaluation Framework](examples/LIBERO/eval/)** - Automated pipeline with config-driven evaluation
+
+### Quick Start with Our Checkpoints
+
+```bash
+# Evaluate LIBERO Spatial (98.5% SR)
+uv run python examples/LIBERO/eval/run_evaluation.py \
+    --config examples/LIBERO/eval/config/eval_spatial.yaml
+
+# Evaluate LIBERO Object (100% SR)
+uv run python examples/LIBERO/eval/run_evaluation.py \
+    --config examples/LIBERO/eval/config/eval_object.yaml
+
+# Evaluate all suites at once
+bash examples/LIBERO/eval/run_all.sh
+```
+
+Results include CSV files, detailed logs, and video demonstrations for verification.
+
+---
+
 ## NVIDIA Isaac GR00T
 
 <div align="center">
@@ -190,7 +239,16 @@ GR00T provides several pre-registered embodiment tags with ready-to-use configur
 - `UNITREE_G1`
 - `BEHAVIOR_R1_PRO`
 
-**Example:** To finetune Libero-Spatial on GR00T N1.6, follow the instructions in the [Libero finetuning guide](examples/LIBERO/README.md#finetune-libero-spatial-dataset). We also provide simulation environment setup for evaluation linked with post-train checkpoints and benchmark numbers.
+**Example:** To finetune Libero-Spatial on GR00T N1.6, follow the instructions in the [Libero finetuning guide](examples/LIBERO/README.md#finetune-libero-spatial-dataset). 
+
+We provide comprehensive LIBERO benchmark results with **97.8% success rate** across 40 tasks:
+- ✅ Complete training scripts for all 4 task suites
+- ✅ Automated evaluation framework with config-driven experiments  
+- ✅ Detailed technical reports and analysis
+- ✅ Video demonstrations for result verification
+- ✅ Ready-to-use checkpoints with benchmark numbers
+
+See our [LIBERO Research Highlights](#-research-highlights-groot-n16-on-libero-benchmark) above for detailed results.
 
 ### Fine-tune on Custom Embodiments ("NEW_EMBODIMENT")
 
@@ -339,7 +397,7 @@ Please refer to each benchmark link below for more details.
 
 **Finetuned Evaluation** (test after task-specific finetuning):
 - **G1 LocoManipulation**: [Instructions](examples/GR00T-WholeBodyControl/README.md)
-- **LIBERO**: [Instructions](examples/LIBERO/README.md)
+- **LIBERO** ⭐ **NEW: 97.8% Success Rate!**: [Instructions](examples/LIBERO/README.md) | [Results](examples/LIBERO/EVALUATION_REPORT.md) | [Presentation](examples/LIBERO/MENTOR_PRESENTATION.md)
 - **SimplerEnv**: [Instructions](examples/SimplerEnv/README.md)
 - **BEHAVIOR**: [Instructions](examples/BEHAVIOR/README.md)
 - **PointNav**: [Instructions](examples/PointNav/README.md)
