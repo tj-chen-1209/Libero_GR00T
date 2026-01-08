@@ -291,14 +291,14 @@ def get_frames_by_indices(
         return frames
     elif video_backend == "pyav":
         container = av.open(video_path)
-        
+
         # Convert indices to set for O(1) lookup
         indices_set = set(indices)
         max_index = max(indices)
-        
+
         frames_dict = {}
         frame_idx = 0
-        
+
         # Decode frames sequentially
         for frame in container.decode(video=0):
             if frame_idx in indices_set:
@@ -310,9 +310,9 @@ def get_frames_by_indices(
             # Early exit if we've passed the maximum index
             if frame_idx > max_index:
                 break
-        
+
         container.close()
-        
+
         # Return frames in the order specified by indices
         frames = [frames_dict[idx] for idx in indices]
         return np.array(frames)
