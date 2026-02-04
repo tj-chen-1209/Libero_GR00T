@@ -43,8 +43,33 @@ Fine-tuned GR00T-N1.6 (3B parameters) on 4 LIBERO task suites (40 tasks total) u
 ⚡ **[Quick Summary](examples/LIBERO/eval/EVALUATION_SUMMARY.md)** - One-page overview  
 🔧 **[Evaluation Framework](examples/LIBERO/eval/)** - Automated pipeline with config-driven evaluation
 
+### Fine-tuned LIBERO Models Available
+
+We provide fine-tuned checkpoints for all 4 LIBERO task suites:
+
+| Model | Success Rate | HuggingFace Link |
+|-------|-------------|------------------|
+| **LIBERO Spatial** | 98.5% (197/200) | [TJ-chen/GR00T-N1.6-LIBERO-Spatial](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Spatial) |
+| **LIBERO Object** | 100.0% (200/200) | [TJ-chen/GR00T-N1.6-LIBERO-Object](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Object) |
+| **LIBERO Goal** | 97.0% (194/200) | [TJ-chen/GR00T-N1.6-LIBERO-Goal](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Goal) |
+| **LIBERO-10** | 95.5% (191/200) | [TJ-chen/GR00T-N1.6-LIBERO-Long](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Long) |
+
 ### Quick Start with Our Checkpoints
 
+**Using Docker (Recommended):**
+```bash
+# The Docker environment is pre-built and ready to use
+cd docker
+sudo docker run -it --rm --gpus all \
+    -v $(pwd)/..:/workspace/gr00t \
+    gr00t-dev /bin/bash
+
+# Inside container: Evaluate LIBERO Spatial
+uv run python examples/LIBERO/eval/run_evaluation.py \
+    --config examples/LIBERO/eval/config/eval_spatial.yaml
+```
+
+**Without Docker:**
 ```bash
 # Evaluate LIBERO Spatial (98.5% SR)
 uv run python examples/LIBERO/eval/run_evaluation.py \
