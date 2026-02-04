@@ -12,9 +12,9 @@ uv run torchrun --nproc_per_node=$NUM_GPUS --master_port=29500 \
     --embodiment_tag LIBERO_PANDA \
     --num_gpus $NUM_GPUS \
     --output_dir examples/LIBERO/checkpoints/libero_spatial_${TIMESTAMP} \
-    --save_steps 1000 \
-    --save_total_limit 20 \
-    --max_steps 20000 \
+    --save_steps 100 \
+    --save_total_limit 10 \
+    --max_steps 1000 \
     --warmup_ratio 0.05 \
     --weight_decay 1e-5 \
     --learning_rate 2e-4 \

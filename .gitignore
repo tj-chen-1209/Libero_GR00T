@@ -24,6 +24,12 @@ checkpoint-*
 *.bin
 model.safetensors
 pytorch_model.bin
+# NVIDIA pretrained models
+nvidia/
+**/nvidia/
+GR00T-N1.6-3B/
+**/GR00T-N1.6-3B/
+**/blobs/
 
 # Shared data directory
 /share_data/
@@ -170,6 +176,9 @@ cython_debug/
 .venv/*
 env/
 venv/
+**/libero_uv/.venv/
+**/.venv/
+*.venv/
 
 # Mujoco
 MUJOCO_LOG.TXT
