@@ -13,6 +13,17 @@
   </p>
 </div>
 
+## 📢 Latest Updates
+
+**2026-02-07**: 
+- ✅ Complete GR00T-N1.6 LIBERO fine-tuning pipeline and evaluation framework
+- ✅ All 4 LIBERO task suite checkpoints published to HuggingFace
+- ✅ Comprehensive technical documentation and evaluation reports
+- ✅ Docker environment optimized for rapid deployment
+- ✅ Integrated evaluation pipeline with automated config-driven testing
+
+---
+
 ## 🎯 Research Highlights: GR00T-N1.6 on LIBERO Benchmark
 
 > **NEW**: Comprehensive evaluation of GR00T-N1.6 on LIBERO benchmark with state-of-the-art results!
@@ -84,6 +95,25 @@ bash examples/LIBERO/eval/run_all.sh
 ```
 
 Results include CSV files, detailed logs, and video demonstrations for verification.
+
+### 🚀 Project Features
+
+This repository provides:
+
+- **✅ Complete Training Pipeline** - Full fine-tuning scripts for LIBERO tasks with parameter-efficient training
+- **✅ Pre-trained Models** - 4 fine-tuned checkpoints ready for deployment (97.8% avg success rate)
+- **✅ Automated Evaluation** - Config-driven evaluation framework with video recording
+- **✅ Docker Support** - Pre-configured environment for quick setup and reproducibility
+- **✅ Comprehensive Docs** - Technical reports, presentations, and detailed analysis
+- **✅ HuggingFace Integration** - Easy model download and sharing
+
+### 📊 Repository Statistics
+
+- **Total Training Time**: ~100 GPU hours (across 4 task suites)
+- **Model Parameters**: 3B total, 40% trainable (1.2B)
+- **Evaluation Episodes**: 800 total (200 per suite)
+- **Success Rate**: 97.8% average across all tasks
+- **Perfect Tasks**: 31 out of 40 tasks with 100% success
 
 ---
 
@@ -428,6 +458,37 @@ Please refer to each benchmark link below for more details.
 - **PointNav**: [Instructions](examples/PointNav/README.md)
 - **SO-100**: [Instructions](examples/SO100/README.md)
 
+
+## 📅 Changelog
+
+### Version 2.0 (2026-02-07)
+
+**Major Updates:**
+- ✅ Complete LIBERO fine-tuning and evaluation pipeline
+- ✅ Published 4 fine-tuned models to HuggingFace (97.8% avg success rate)
+- ✅ Comprehensive technical documentation and evaluation reports
+- ✅ Automated evaluation framework with config-driven testing
+- ✅ Docker environment optimization for faster deployment
+- ✅ Added detailed per-task analysis and failure mode investigation
+
+**Models Released:**
+- [GR00T-N1.6-LIBERO-Spatial](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Spatial) (98.5% SR)
+- [GR00T-N1.6-LIBERO-Object](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Object) (100.0% SR)
+- [GR00T-N1.6-LIBERO-Goal](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Goal) (97.0% SR)
+- [GR00T-N1.6-LIBERO-Long](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Long) (95.5% SR)
+
+**Documentation:**
+- Technical reports with full architecture and training details
+- Evaluation reports with per-task breakdowns
+- Mentor presentations (English & Chinese)
+- Automated evaluation scripts and configs
+
+### Version 1.6 (2025-12)
+- Initial GR00T N1.6 release
+- Base model fine-tuning capabilities
+- Multi-task evaluation framework
+
+---
 
 # Contributing
 
