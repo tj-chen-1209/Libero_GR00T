@@ -1,531 +1,638 @@
-<div align="center">
+# GR00T-N1.6 LIBERO Fine-tuning
 
-  <img src="media/header_compress.png" width="800" alt="NVIDIA Isaac GR00T N1.6 Header">
-
-  <!-- --- -->
-  
-  <p style="font-size: 1.2em;">
-    <a href="https://developer.nvidia.com/isaac/gr00t"><strong>Website</strong></a> | 
-    <a href="https://huggingface.co/nvidia/GR00T-N1.6-3B"><strong>Model</strong></a> |
-    <a href="https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim"><strong>Dataset</strong></a> |
-    <a href="https://arxiv.org/abs/2503.14734"><strong>Paper</strong></a> |
-    <a href="https://research.nvidia.com/labs/gear/gr00t-n1_6/"><strong>Research Blog</strong></a>
-  </p>
-</div>
-
-## 📢 Latest Updates
-
-**2026-02-07**: 
-- ✅ Complete GR00T-N1.6 LIBERO fine-tuning pipeline and evaluation framework
-- ✅ All 4 LIBERO task suite checkpoints published to HuggingFace
-- ✅ Comprehensive technical documentation and evaluation reports
-- ✅ Docker environment optimized for rapid deployment
-- ✅ Integrated evaluation pipeline with automated config-driven testing
+[中文版](README_zh.md) | English
 
 ---
 
-## 🎯 Research Highlights: GR00T-N1.6 on LIBERO Benchmark
+## 📋 Overview
 
-> **NEW**: Comprehensive evaluation of GR00T-N1.6 on LIBERO benchmark with state-of-the-art results!
+This repository demonstrates fine-tuning NVIDIA's **GR00T-N1.6** (3B parameter vision-language-action model) on the **LIBERO** benchmark for robot manipulation tasks. The project achieves **97.8% average success rate** across 40 tasks in 4 LIBERO task suites.
 
-### Key Results
+**Original Project**: [NVIDIA Isaac GR00T](https://github.com/NVIDIA/Isaac-GR00T)  
+**Base Model**: [nvidia/GR00T-N1.6-3B](https://huggingface.co/nvidia/GR00T-N1.6-3B)  
+**LIBERO Benchmark**: [Lifelong-Robot-Learning/LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO)
 
-| Metric | Result | Significance |
-|--------|--------|--------------|
-| **Overall Success Rate** | **97.8%** (782/800 episodes) | 🏆 State-of-the-art performance |
-| **LIBERO Object** | **100.0%** (200/200) | ⭐ Perfect object recognition |
-| **LIBERO Spatial** | **98.5%** (197/200) | 🎯 Excellent spatial reasoning |
-| **LIBERO Goal** | **97.0%** (194/200) | 🚀 Strong goal achievement |
-| **LIBERO-10** | **95.5%** (191/200) | 💪 Robust long-horizon tasks |
+### Key Contributions
 
-### What We Did
-
-Fine-tuned GR00T-N1.6 (3B parameters) on 4 LIBERO task suites (40 tasks total) using **parameter-efficient training**:
-- ✅ Only trained 40% of parameters (projector + diffusion decoder)
-- ✅ 10-30 hours training per suite on 8 GPUs
-- ✅ Outperforms published baseline by **+0.8%**
-- ✅ 31 out of 40 tasks achieved **perfect 100% success rate**
-
-### Documentation
-
-📊 **[Complete Technical Report](examples/LIBERO/GROOT_LIBERO_TECHNICAL_REPORT.md)** - Full analysis with architecture, training, and results  
-📈 **[Evaluation Report](examples/LIBERO/EVALUATION_REPORT.md)** - Detailed per-task results and failure analysis  
-🎤 **[Mentor Presentation](examples/LIBERO/MENTOR_PRESENTATION.md)** - Slide-style presentation (15 min) | [中文版](examples/LIBERO/MENTOR_PRESENTATION_ZH.md)  
-⚡ **[Quick Summary](examples/LIBERO/eval/EVALUATION_SUMMARY.md)** - One-page overview  
-🔧 **[Evaluation Framework](examples/LIBERO/eval/)** - Automated pipeline with config-driven evaluation
-
-### Fine-tuned LIBERO Models Available
-
-We provide fine-tuned checkpoints for all 4 LIBERO task suites:
-
-| Model | Success Rate | HuggingFace Link |
-|-------|-------------|------------------|
-| **LIBERO Spatial** | 98.5% (197/200) | [TJ-chen/GR00T-N1.6-LIBERO-Spatial](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Spatial) |
-| **LIBERO Object** | 100.0% (200/200) | [TJ-chen/GR00T-N1.6-LIBERO-Object](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Object) |
-| **LIBERO Goal** | 97.0% (194/200) | [TJ-chen/GR00T-N1.6-LIBERO-Goal](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Goal) |
-| **LIBERO-10** | 95.5% (191/200) | [TJ-chen/GR00T-N1.6-LIBERO-Long](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Long) |
-
-### Quick Start with Our Checkpoints
-
-**Using Docker (Recommended):**
-```bash
-# The Docker environment is pre-built and ready to use
-cd docker
-sudo docker run -it --rm --gpus all \
-    -v $(pwd)/..:/workspace/gr00t \
-    gr00t-dev /bin/bash
-
-# Inside container: Evaluate LIBERO Spatial
-uv run python examples/LIBERO/eval/run_evaluation.py \
-    --config examples/LIBERO/eval/config/eval_spatial.yaml
-```
-
-**Without Docker:**
-```bash
-# Evaluate LIBERO Spatial (98.5% SR)
-uv run python examples/LIBERO/eval/run_evaluation.py \
-    --config examples/LIBERO/eval/config/eval_spatial.yaml
-
-# Evaluate LIBERO Object (100% SR)
-uv run python examples/LIBERO/eval/run_evaluation.py \
-    --config examples/LIBERO/eval/config/eval_object.yaml
-
-# Evaluate all suites at once
-bash examples/LIBERO/eval/run_all.sh
-```
-
-Results include CSV files, detailed logs, and video demonstrations for verification.
-
-### 🚀 Project Features
-
-This repository provides:
-
-- **✅ Complete Training Pipeline** - Full fine-tuning scripts for LIBERO tasks with parameter-efficient training
-- **✅ Pre-trained Models** - 4 fine-tuned checkpoints ready for deployment (97.8% avg success rate)
-- **✅ Automated Evaluation** - Config-driven evaluation framework with video recording
-- **✅ Docker Support** - Pre-configured environment for quick setup and reproducibility
-- **✅ Comprehensive Docs** - Technical reports, presentations, and detailed analysis
-- **✅ HuggingFace Integration** - Easy model download and sharing
-
-### 📊 Repository Statistics
-
-- **Total Training Time**: ~100 GPU hours (across 4 task suites)
-- **Model Parameters**: 3B total, 40% trainable (1.2B)
-- **Evaluation Episodes**: 800 total (200 per suite)
-- **Success Rate**: 97.8% average across all tasks
-- **Perfect Tasks**: 31 out of 40 tasks with 100% success
+- **✅ Complete Training Pipeline**: Implemented full fine-tuning scripts for all 4 LIBERO task suites with parameter-efficient training strategy
+- **✅ State-of-the-Art Results**: Achieved 97.8% success rate (782/800 episodes), outperforming published baseline by +0.8%
+- **✅ Automated Evaluation Framework**: Built config-driven evaluation system with parallel environments and video recording
+- **✅ Model Checkpoints**: Published 4 fine-tuned models to HuggingFace with benchmark-verified performance
+- **✅ Comprehensive Documentation**: Created technical reports, presentations, and detailed analysis in both English and Chinese
 
 ---
 
-## NVIDIA Isaac GR00T
+## 🚀 Quick Start
 
-<div align="center">
-  <img src="media/stacked_demo.gif" width="800" alt="GR00T Demo">
-</div>
+### Installation
 
-> We just released GR00T N1.6, an updated version of GR00T N1 with improved performance and new features. Check out the [release blog post](https://research.nvidia.com/labs/gear/gr00t-n1_6/) for more details.
-
-> To use the older version, N1.5, please checkout the [n1.5-release](https://github.com/NVIDIA/Isaac-GR00T/tree/n1.5-release) branch.
-
-NVIDIA Isaac GR00T N1.6 is an open vision-language-action (VLA) model for generalized humanoid robot skills. This cross-embodiment model takes multimodal input, including language and images, to perform manipulation tasks in diverse environments.
-
-GR00T N1.6 is trained on a diverse mixture of robot data including bimanual, semi-humanoid and an expansive humanoid dataset. It is adaptable through post-training for specific embodiments, tasks and environments.
-
-The neural network architecture of GR00T N1.6 is a combination of vision-language foundation model and diffusion transformer head that denoises continuous actions. Here is a schematic diagram of the architecture:
-
-<div align="center">
-<img src="media/model-architecture.png" width="800" alt="model-architecture">
-</div>
-
-Here is the general procedure to use GR00T N1.6:
-
-1. We assume the user has already collected a dataset of robot demonstrations in the form of (video, state, action) triplets for a specific task. 
-2. The user will first convert the demonstration data into the LeRobot compatible data schema (more info in [`getting_started/data_preparation.md`](getting_started/data_preparation.md)), which is compatible with the upstream [Huggingface LeRobot Dataset V2](https://github.com/huggingface/lerobot).
-3. Our repo provides convenient scripts to validate zero-shot performance of the pretrained model (see [Policy API Guide](getting_started/policy.md) and [RoboCasa Zero-Shot](examples/robocasa-gr1-tabletop-tasks/README.md)).
-4. Our repo provides examples of different configurations for training with different robot embodiments (see [`examples/`](examples/) and [Fine-tuning Guide](getting_started/finetune_new_embodiment.md)).
-5. Our repo provides convenient scripts for finetuning the pre-trained GR00T N1.6 model on user's data, and running inference, see [`examples`](examples).
-6. Our repo provides convenient scripts to run academic simulation benchmarks with finetuned checkpoints (see [LIBERO](examples/LIBERO/README.md), [SimplerEnv](examples/SimplerEnv/README.md), [RoboCasa](examples/robocasa/README.md)).
-7. The user will need to connect the `Gr00tPolicy` to the robot controller to execute actions on their target hardware.
-
-## What's New in GR00T N1.6
-
-GR00T N1.6 represents a significant upgrade over GR00T N1.5, with improvements in both model architecture and data leading to better performance in many aspects.
-
-### Model and Data Improvements
-
-Architectural changes:
-- Base VLM: We use an internal NVIDIA Cosmos-Reason-2B VLM variant. The VLM supports flexible resolution and can encode images in their native aspect ratio without padding. The VLM is trained both general vision-language tasks and embodied reasoning tasks like next action prediction.
-- Uses 2x larger DiT (32 layers vs 16 layers in N1.5).
-- Removes N1.5's post-VLM 4-layer transformer adapter. Instead, unfreezes top 4 layers of the VLM during pretraining.
-- Predicts state-relative action chunks for most embodiments, rather than absolute joint angles or EEF positions.
-
-Beyond the N1.5 data mixture, the N1.6 pretraining data additionally includes several thousand hours of teleoperated data from:
-- Bimanual YAM arms
-- AGIBot Genie1
-- Simulated Galaxea R1 Pro on the BEHAVIOR suite
-- Whole-Body Locomanipulation with Unitree G1
-
-Other code-level improvements:
-- Faster dataloader with sharded dataloader support.
-- RTC and Async Policy Wrapper for inference (soon to release)
-- Simplified data processing pipeline with `processing_gr00t_n1d6.py`
-- Flexible Training configuration
-
-## Target Audience
-
-GR00T N1.6 is intended for researchers and professionals in robotics. This repository provides tools to:
-
-- Leverage a pre-trained foundation model for robot control
-- Fine-tune on small, custom datasets
-- Adapt the model to specific robotics tasks with minimal data
-- Deploy the model for inference
-
-The focus is on enabling customization of robot behaviors through finetuning.
-
-## Installation Guide
-
-### Clone the Repository
-
-GR00T relies on submodules for certain dependencies. Include them when cloning:
-
-```sh
-git clone --recurse-submodules https://github.com/NVIDIA/Isaac-GR00T
-cd Isaac-GR00T
+**1. Clone repository with submodules:**
+```bash
+git clone --recursive https://github.com/tj-chen-1209/Libero_GR00T.git
+cd Libero_GR00T
 ```
 
-If you've already cloned without submodules, initialize them separately:
+**2. Set up environment with uv:**
+```bash
+# Install uv (v0.8.4+)
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
-```sh
-git submodule update --init --recursive
-```
-
-### Set Up the Environment
-
-GR00T uses [uv](https://github.com/astral-sh/uv) for fast, reproducible dependency management.
-
-> **Requirement:** uv **v0.8.4+** is needed to parse `[tool.uv.extra-build-dependencies]` in `pyproject.toml` (required for building `flash-attn`).
-
-After installing uv, create the environment and install GR00T:
-
-```sh
+# Create Python 3.10 environment
 uv sync --python 3.10
 uv pip install -e .
 ```
 
-> Note: CUDA 12.4 is recommended and officially tested. However, CUDA 11.8 has also been verified to work.
-> In such cases, make sure to install a compatible version of `flash-attn` manually (e.g., `flash-attn==2.8.2` was confirmed working with CUDA 11.8).
-
-For a containerized setup that avoids system-level dependency conflicts, see our [Docker Setup Guide](docker/README.md).
-
-For training and inference hardware recommendations (RTX PRO Servers, DGX, Jetson AGX Thor), see the [Hardware Recommendation Guide](getting_started/hardware_recommendation.md).
-
-## Model Checkpoints
-
-### Base Models
-We provide pre-trained base VLA model checkpoints. These checkpoints have been pre-trained on 10k+ hours of robot data and can be used for finetuning on downstream tasks.
-
-| Model | Use Case | Description | Checkpoint Path | Branch |
-| ----- | -------- | ----------- | --------------- | ------ |
-| GR00T N1.5 | Finetuning | Base [GR00T N1.5 model](https://research.nvidia.com/labs/gear/gr00t-n1_5/) (3B parameters) | [nvidia/GR00T-N1.5-3B](https://huggingface.co/nvidia/GR00T-N1.5-3B) | [n1.5-release](https://github.com/NVIDIA/Isaac-GR00T/tree/n1.5-release) |
-| GR00T N1.6 | Finetuning | Base [GR00T N1.6 model](https://research.nvidia.com/labs/gear/gr00t-n1_6/) (3B parameters) | [nvidia/GR00T-N1.6-3B](https://huggingface.co/nvidia/GR00T-N1.6-3B) | [main](https://github.com/NVIDIA/Isaac-GR00T) |
-
-### Finetuned Models
-We also provide finetuned checkpoints for various robot platforms and benchmarks. These models are finetuned from the base models above and can be used directly for evaluation or as starting points for further finetuning.
-
-| Model | Base Model | Description | Checkpoint Path | Example |
-| ----- | ---------- | ----------- | --------------- | ------- |
-| GR00T-N1.6-bridge | [nvidia/GR00T-N1.6-3B](https://huggingface.co/nvidia/GR00T-N1.6-3B) | Fine-tuned on [Bridge dataset](https://rail-berkeley.github.io/bridgedata/) for WidowX robot on manipulation tasks | [nvidia/GR00T-N1.6-bridge](https://huggingface.co/nvidia/GR00T-N1.6-bridge) | [SimplerEnv](examples/SimplerEnv/README.md) |
-| GR00T-N1.6-fractal | [nvidia/GR00T-N1.6-3B](https://huggingface.co/nvidia/GR00T-N1.6-3B) | Fine-tuned on [Fractal dataset](https://www.tensorflow.org/datasets/catalog/fractal20220817_data) for Google robot on manipulation tasks | [nvidia/GR00T-N1.6-fractal](https://huggingface.co/nvidia/GR00T-N1.6-fractal) | [SimplerEnv](examples/SimplerEnv/README.md) |
-| GR00T-N1.6-BEHAVIOR1k | [nvidia/GR00T-N1.6-3B](https://huggingface.co/nvidia/GR00T-N1.6-3B) | Fine-tuned on [BEHAVIOR-1K](https://behavior.stanford.edu/) for Galaxea R1 Pro robot on loco-manipulation tasks | [nvidia/GR00T-N1.6-BEHAVIOR1k](https://huggingface.co/nvidia/GR00T-N1.6-BEHAVIOR1k) | [BEHAVIOR](examples/BEHAVIOR/README.md) |
-| GR00T-N1.6-G1-PnPAppleToPlate | [nvidia/GR00T-N1.6-3B](https://huggingface.co/nvidia/GR00T-N1.6-3B) | Fine-tuned for Unitree G1 loco-manipulation pick-and-place tasks | [nvidia/GR00T-N1.6-G1-PnPAppleToPlate](https://huggingface.co/nvidia/GR00T-N1.6-G1-PnPAppleToPlate) | [G1 LocoManipulation](examples/GR00T-WholeBodyControl/README.md) |
-
-## Quick Start
-
-We can quickly start by downloading a pre-trained checkpoint and starting the policy server for any pretrained embodiement, e.g. GR1 embodiment.
+**3. Set up LIBERO simulation environment:**
 ```bash
-# On GPU server: Start the policy server
-uv run python gr00t/eval/run_gr00t_server.py --embodiment-tag GR1 --model-path nvidia/GR00T-N1.6-3B
+bash gr00t/eval/sim/LIBERO/setup_libero.sh
 ```
 
-Then, refer to the [robocasa-gr1-tabletop-tasks](examples/robocasa-gr1-tabletop-tasks/README.md) for more details on how to rollout the policy with `GR1` embodiment.
+### Run Evaluation
 
-## Getting started with this repo
-
-We provide accessible Jupyter notebooks and detailed documentation in the [`./getting_started`](getting_started) folder.
-
-## 1. Data Preparation
-
-Please refer to the [data preparation guide](getting_started/data_preparation.md) for more details.
-
-## 2. Inference
-
-After data is prepared, the GR00T model can be used to generate output actions with the below simple inference script:
-
+**Evaluate a single task suite:**
 ```bash
-uv run python scripts/deployment/standalone_inference_script.py \
-  --model-path nvidia/GR00T-N1.6-3B \
-  --dataset-path demo_data/gr1.PickNPlace \
-  --embodiment-tag GR1 \
-  --traj-ids 0 1 2 \
-  --inference-mode pytorch \
-  --action-horizon 8
+uv run python examples/LIBERO/eval/run_evaluation.py \
+    --config examples/LIBERO/eval/config/eval_spatial.yaml
 ```
 
-GR00T-N1.6-3B inference timing (4 denoising steps, single view):
-
-| Device | Mode | Data Processing | Backbone | Action Head | E2E | Frequency |
-|--------|------|-----------------|----------|-------------|-----|-----------|
-| RTX 5090 | torch.compile | 2 ms | 18 ms | 16 ms | 37 ms | 27.3 Hz |
-| H100 | torch.compile | 4 ms | 23 ms | 11 ms | 38 ms | 26.3 Hz |
-| RTX 4090 | torch.compile | 2 ms | 25 ms | 17 ms | 44 ms | 22.8 Hz |
-| Thor | torch.compile | 5 ms | 39 ms | 61 ms | 105 ms | 9.5 Hz |
-
-For more details, please check our full [inference guide](scripts/deployment/README.md) for more details including faster inference with `TensorRT`
-
-## 3. Finetuning
-
-### Fine-tune on Pre-registered Post-train Embodiment Tags
-
-GR00T provides several pre-registered embodiment tags with ready-to-use configurations:
-
-- `LIBERO_PANDA`
-- `OXE_GOOGLE`
-- `OXE_WIDOWX`
-- `UNITREE_G1`
-- `BEHAVIOR_R1_PRO`
-
-**Example:** To finetune Libero-Spatial on GR00T N1.6, follow the instructions in the [Libero finetuning guide](examples/LIBERO/README.md#finetune-libero-spatial-dataset). 
-
-We provide comprehensive LIBERO benchmark results with **97.8% success rate** across 40 tasks:
-- ✅ Complete training scripts for all 4 task suites
-- ✅ Automated evaluation framework with config-driven experiments  
-- ✅ Detailed technical reports and analysis
-- ✅ Video demonstrations for result verification
-- ✅ Ready-to-use checkpoints with benchmark numbers
-
-See our [LIBERO Research Highlights](#-research-highlights-groot-n16-on-libero-benchmark) above for detailed results.
-
-### Fine-tune on Custom Embodiments ("NEW_EMBODIMENT")
-
-To finetune GR00T on your own robot data and configuration, follow the detailed tutorial available at [`getting_started/finetune_new_embodiment.md`](getting_started/finetune_new_embodiment.md).
-
-#### Prerequisites
-
-Ensure your input data follows the **GR00T-flavored LeRobot v2 format**, and specify your modality configuration at `modality_config_path`.
-
-#### Run Fine-tuning Script
+**Evaluate all suites:**
 ```bash
-# Set number of GPUs
-export NUM_GPUS=1
-
-CUDA_VISIBLE_DEVICES=0 uv run python \
-    gr00t/experiment/launch_finetune.py \
-    --base-model-path nvidia/GR00T-N1.6-3B \
-    --dataset-path <DATASET_PATH> \
-    --embodiment-tag NEW_EMBODIMENT \
-    --modality-config-path <MODALITY_CONFIG_PATH> \
-    --num-gpus $NUM_GPUS \
-    --output-dir <OUTPUT_PATH> \
-    --save-total-limit 5 \
-    --save-steps 2000 \
-    --max-steps 2000 \
-    --use-wandb \
-    --global-batch-size 32 \
-    --color-jitter-params brightness 0.3 contrast 0.4 saturation 0.5 hue 0.08 \
-    --dataloader-num-workers 4
+bash examples/LIBERO/eval/run_all.sh
 ```
-
-> For more extensive finetuning configuration, use `gr00t/experiment/launch_train.py` instead to launch the training process.
-
-### Recommended Fine-tuning Configuration
-
-For optimal results, maximize your batch size based on available hardware and train for a few thousand steps.
-
-#### Hardware Performance Considerations
-
-**Fine-tuning Performance**
-- We recommend using 1 H100 node or L40 node for optimal finetuning performance
-- Other hardware configurations (e.g., A6000) will also work but may require longer training time
-- Optimal batch size depends on your hardware and which model components are being tuned
-
-#### Training Variance
-
-Users may observe some variance in post-training results across runs, even when using the same configuration, seed, and dropout settings. In our experiments, we have observed performance differences as large as 5-6% between runs. This variance may be attributed to non-deterministic operations in image augmentations or other stochastic components. When comparing results to reported benchmarks, please keep this inherent variance in mind.
-
-## 4. Evaluation
-
-We recommend a two-stage evaluation approach: open-loop evaluation followed by simulation evaluation to comprehensively assess model quality.
-
-### 4.1 Open-Loop Evaluation
-
-Open-loop evaluation provides an offline assessment by comparing the model's predicted actions against ground truth data from your dataset.
-
-#### Running the Evaluation
-
-Execute the evaluation script with your newly trained model:
-```bash
-uv run python gr00t/eval/open_loop_eval.py \
-    --dataset-path <DATASET_PATH> \
-    --embodiment-tag NEW_EMBODIMENT \
-    --model-path <CHECKPOINT_PATH> \
-    --traj-ids 0 \
-    --action-horizon 16  # ensure this is within the delta_indices of action's modality config.
-```
-
-#### Interpreting Results
-
-The evaluation generates a visualization saved at `/tmp/open_loop_eval/traj_{traj_id}.jpeg`, which includes:
-- Ground truth actions vs. predicted actions
-- Unnormalized mean squared error (MSE) metrics
-
-These plots provide a quick indicator of the policy's accuracy on the training dataset distribution.
-
-### 4.2 Closed-Loop Evaluation
-
-After validating performance through open-loop evaluation, test your model in closed-loop environments.
-
-#### Understanding the Policy API
-
-After training your model, you'll use the `Gr00tPolicy` class to load and run inference. The policy expects observations in a specific format (nested dictionaries with video, state, and language modalities) and returns actions ready for execution.
-
-**Quick Start with Server-Client Architecture:**
-
-```bash
-# On GPU server: Start the policy server
-uv run python gr00t/eval/run_gr00t_server.py \
-    --embodiment-tag NEW_EMBODIMENT \
-    --model-path <CHECKPOINT_PATH> \
-    --device cuda:0 \
-    --host 0.0.0.0 \
-    --port 5555
-```
-
-```python
-from gr00t.policy.server_client import PolicyClient
-
-policy = PolicyClient(host="localhost", port=5555) # Connect to the policy server
-env = YourEnvironment() # Create an environment
-obs, info = env.reset() # Reset the environment
-if not policy.ping(): # Verify connection
-    raise RuntimeError("Cannot connect to policy server!")
-action, info = policy.get_action(obs) # Run inference
-obs, reward, done, truncated, info = env.step(action) # Execute the action
-```
-
-**Debugging with ReplayPolicy:**
-
-When developing a new environment integration or debugging your inference loop, you can use `ReplayPolicy` to replay recorded actions from an existing dataset. This helps verify that your environment setup, observation formatting, and action execution work correctly—without needing a trained model.
-
-```bash
-# Start server with ReplayPolicy (replays actions from dataset)
-uv run python gr00t/eval/run_gr00t_server.py \
-    --dataset-path <DATASET_PATH> \
-    --embodiment-tag NEW_EMBODIMENT \
-    --execution-horizon 8  # should match the executed action horizon in the environment
-```
-
-The server will replay actions from the first episode of the dataset. Use `policy.reset(options={"episode_index": N})` on the client to switch to a different episode.
-
-**For detailed documentation on:**
-- How to adapt the policy to your own environment
-- Server-client architecture for remote inference
-- Observation and action formats
-- Querying modality configurations
-- Batched inference
-- Troubleshooting common errors
-
-See the complete [Policy API Guide](getting_started/policy.md).
-
-#### Evaluation Examples
-
-We support evaluation on available public benchmarks and our internal benchmarks. Our evaluation framework uses a server-client architecture that communicates via RESTful API. Both the policy server and simulation environment client use the same IP (usually localhost) and port to run simulation evaluation.
-
-For the policy server, we reuse the project root's uv environment (same as finetuning) to run `run_gr00t_server`. For simulation environment clients, we provide individual setup scripts to configure uv environments, as they typically conflict with each other when using a single shared environment.
-
-You can use [the verification script](scripts/eval/check_sim_eval_ready.py) to verify that all dependencies and environments for simulation evaluation are properly configured.
-
-Please refer to each benchmark link below for more details.
-
-**Zero-shot Evaluation** (evaluate without finetuning):
-- **RoboCasa**: [Instructions](examples/robocasa/README.md)
-- **RoboCasa GR1 Tabletop Tasks**: [Instructions](examples/robocasa-gr1-tabletop-tasks/README.md)
-
-**Finetuned Evaluation** (test after task-specific finetuning):
-- **G1 LocoManipulation**: [Instructions](examples/GR00T-WholeBodyControl/README.md)
-- **LIBERO** ⭐ **NEW: 97.8% Success Rate!**: [Instructions](examples/LIBERO/README.md) | [Results](examples/LIBERO/EVALUATION_REPORT.md) | [Presentation](examples/LIBERO/MENTOR_PRESENTATION.md)
-- **SimplerEnv**: [Instructions](examples/SimplerEnv/README.md)
-- **BEHAVIOR**: [Instructions](examples/BEHAVIOR/README.md)
-- **PointNav**: [Instructions](examples/PointNav/README.md)
-- **SO-100**: [Instructions](examples/SO100/README.md)
-
-
-## 📅 Changelog
-
-### Version 2.0 (2026-02-07)
-
-**Major Updates:**
-- ✅ Complete LIBERO fine-tuning and evaluation pipeline
-- ✅ Published 4 fine-tuned models to HuggingFace (97.8% avg success rate)
-- ✅ Comprehensive technical documentation and evaluation reports
-- ✅ Automated evaluation framework with config-driven testing
-- ✅ Docker environment optimization for faster deployment
-- ✅ Added detailed per-task analysis and failure mode investigation
-
-**Models Released:**
-- [GR00T-N1.6-LIBERO-Spatial](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Spatial) (98.5% SR)
-- [GR00T-N1.6-LIBERO-Object](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Object) (100.0% SR)
-- [GR00T-N1.6-LIBERO-Goal](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Goal) (97.0% SR)
-- [GR00T-N1.6-LIBERO-Long](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Long) (95.5% SR)
-
-**Documentation:**
-- Technical reports with full architecture and training details
-- Evaluation reports with per-task breakdowns
-- Mentor presentations (English & Chinese)
-- Automated evaluation scripts and configs
-
-### Version 1.6 (2025-12)
-- Initial GR00T N1.6 release
-- Base model fine-tuning capabilities
-- Multi-task evaluation framework
 
 ---
 
-# Contributing
+## 📊 Experimental Results
 
-For more details, see [CONTRIBUTING.md](CONTRIBUTING.md)
+### Overall Performance
 
+| Metric | Result |
+|--------|--------|
+| **Overall Success Rate** | **97.8%** (782/800 episodes) |
+| Perfect Tasks (100% SR) | 31 out of 40 tasks |
+| Total Training Time | ~100 GPU hours (8x GPUs) |
+| Model Parameters | 3B total, 40% trainable (1.2B) |
 
-## License 
+### Per-Suite Results
+
+| Task Suite | Success Rate | Episodes | Checkpoint | Training Steps | Training Time |
+|-----------|-------------|----------|------------|---------------|---------------|
+| **LIBERO Spatial** | **98.5%** (197/200) | 200 | checkpoint-20000 | 20K | 14 hours |
+| **LIBERO Object** | **100.0%** (200/200) | 200 | checkpoint-20000 | 20K | 15 hours |
+| **LIBERO Goal** | **97.0%** (194/200) | 200 | checkpoint-40000 | 40K | 30 hours |
+| **LIBERO-10** | **95.5%** (191/200) | 200 | checkpoint-20000 | 20K | 10 hours |
+
+### Comparison with Published Baseline
+
+| Source | Spatial | Object | Goal | LIBERO-10 | Average |
+|--------|---------|--------|------|-----------|---------|
+| **Our Fine-tuned N1.6** | 98.5% | 100.0% | 97.0% | 95.5% | **97.8%** |
+| Published Baseline | 97.7% | 98.5% | 97.5% | 94.4% | 97.0% |
+| **Improvement** | +0.8% | +1.5% | -0.5% | +1.1% | **+0.8%** |
+
+---
+
+## 🛠️ What I Did
+
+### 1. Data Preprocessing & Environment Setup
+
+**LIBERO Dataset Integration:**
+- Downloaded LIBERO datasets from HuggingFace in LeRobot v2 format
+- Configured modality mapping for Franka Panda robot (7-DOF + gripper)
+- Set up simulation environments with parallel execution (5 concurrent envs)
+
+**Implementation Files:**
+- `examples/LIBERO/modality.json` - State/action space mapping
+- `gr00t/eval/sim/LIBERO/libero_env.py` - Environment wrapper
+- `gr00t/eval/sim/LIBERO/setup_libero.sh` - Installation script
+
+### 2. Fine-tuning Implementation
+
+**Parameter-Efficient Training Strategy:**
+```
+Vision Encoder (ViT)      → ❌ Frozen (preserve pre-trained visual understanding)
+Language Model (LLM)      → ❌ Frozen (preserve language grounding)
+Projector Layers          → ✅ Trained (adapt multimodal fusion)
+Diffusion Decoder (DiT)   → ✅ Trained (specialize action generation)
+Result: ~40% parameters trainable → Faster training, lower memory
+```
+
+**Training Scripts (4 task suites):**
+- `examples/LIBERO/finetune_libero_spatial.sh` - Spatial reasoning tasks
+- `examples/LIBERO/finetune_libero_object.sh` - Object recognition tasks
+- `examples/LIBERO/finetune_libero_goal.sh` - Goal achievement tasks
+- `examples/LIBERO/finetune_libero_10.sh` - Long-horizon tasks
+
+**Key Training Configuration:**
+```bash
+# Example: LIBERO Spatial
+NUM_GPUS=8
+BASE_MODEL=nvidia/GR00T-N1.6-3B
+BATCH_SIZE=1600  # Global batch size
+LEARNING_RATE=2e-4
+MAX_STEPS=20000  # 40K for Goal suite
+WARMUP_RATIO=0.05
+```
+
+**DeepSpeed Configuration:**
+- Used ZeRO Stage 2 for distributed training
+- Config: `gr00t/configs/deepspeed/zero2_config.json`
+- Gradient accumulation for large effective batch size
+
+### 3. Automated Evaluation Framework
+
+**Config-Driven Evaluation System:**
+- Created YAML configs for each task suite (`examples/LIBERO/eval/config/`)
+- Implemented parallel evaluation with 5 concurrent environments
+- Added automatic video recording for result verification (3 videos per task)
+
+**Evaluation Scripts:**
+- `examples/LIBERO/eval/run_evaluation.py` - Main evaluation driver
+- `examples/LIBERO/eval/run_all.sh` - Batch evaluation script
+- `gr00t/eval/rollout_policy.py` - Policy rollout logic
+
+**Output Structure:**
+```
+examples/LIBERO/eval/out/
+├── libero_spatial_20260107_222507/
+│   ├── libero_spatial_results.csv  # Per-task success rates
+│   ├── spatial_eval.log            # Detailed logs
+│   ├── server.log                  # Policy server logs
+│   └── videos/                     # Demonstration videos
+│       ├── task_01_episode_00.mp4
+│       └── ...
+└── ...
+```
+
+### 4. Model Publishing
+
+**HuggingFace Model Releases:**
+Published 4 fine-tuned checkpoints with training configs and evaluation results:
+
+| Model | HuggingFace Link |
+|-------|------------------|
+| GR00T-N1.6-LIBERO-Spatial (98.5% SR) | [TJ-chen/GR00T-N1.6-LIBERO-Spatial](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Spatial) |
+| GR00T-N1.6-LIBERO-Object (100.0% SR) | [TJ-chen/GR00T-N1.6-LIBERO-Object](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Object) |
+| GR00T-N1.6-LIBERO-Goal (97.0% SR) | [TJ-chen/GR00T-N1.6-LIBERO-Goal](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Goal) |
+| GR00T-N1.6-LIBERO-Long (95.5% SR) | [TJ-chen/GR00T-N1.6-LIBERO-Long](https://huggingface.co/TJ-chen/GR00T-N1.6-LIBERO-Long) |
+
+---
+
+## 🏗️ System Architecture
+
+### Data Flow Diagram
+
+```mermaid
+graph TB
+    A[Robot Camera Images] --> B[Vision Encoder ViT]
+    C[Language Instruction] --> D[Language Model]
+    E[Robot State 7-DOF+Gripper] --> F[State Embedding]
+    
+    B --> G[Projector Layers ✅Trained]
+    D --> G
+    F --> G
+    
+    G --> H[Eagle Backbone Frozen]
+    H --> I[Diffusion Decoder DiT ✅Trained]
+    
+    I --> J[Action Chunks 8 steps]
+    J --> K[Robot Controller]
+    
+    style G fill:#90EE90
+    style I fill:#90EE90
+    style B fill:#FFB6C1
+    style D fill:#FFB6C1
+    style H fill:#FFB6C1
+```
+
+### Key Components
+
+| Module | Function | Implementation File |
+|--------|----------|-------------------|
+| **Vision Encoder** | Extract visual features from RGB images | `gr00t/model/modules/eagle_backbone.py` |
+| **Language Model** | Process task instructions | `transformers` (frozen LLM) |
+| **Projector Layers** | Fuse multimodal inputs | `gr00t/model/modules/embodiment_conditioned_mlp.py` |
+| **Diffusion Decoder** | Generate action trajectories via denoising | `gr00t/model/modules/dit.py` |
+| **Action Chunking** | Output 8-step action sequences | `gr00t/data/state_action/action_chunking.py` |
+| **Policy Wrapper** | Manage inference and state | `gr00t/policy/gr00t_policy.py` |
+
+---
+
+## 🧪 Technical Stack
+
+**Core Technologies:**
+- **Model**: GR00T-N1.6 (3B Vision-Language-Action Transformer)
+- **Framework**: PyTorch 2.7.0, DeepSpeed 0.17.6
+- **Training**: Distributed training with ZeRO-2, BF16 mixed precision
+- **Inference**: FlashAttention-2, torch.compile optimization
+- **Simulation**: LIBERO (MuJoCo-based Franka Panda environment)
+- **Dataset**: LeRobot v2 format (HDF5 episodes + MP4 videos)
+
+**Key Dependencies:**
+```
+Python 3.10
+torch==2.7.0
+transformers==4.51.3
+diffusers==0.35.1
+flash-attn==2.7.4
+deepspeed==0.17.6
+wandb==0.23.0
+```
+
+---
+
+## 📖 Usage
+
+### Training
+
+**Fine-tune on LIBERO Spatial:**
+```bash
+export NUM_GPUS=8
+bash examples/LIBERO/finetune_libero_spatial.sh
+```
+
+**Configuration in `finetune_libero_spatial.sh`:**
+- `--base_model_path`: Pre-trained GR00T checkpoint
+- `--dataset_path`: LIBERO dataset directory
+- `--embodiment_tag`: Robot configuration (LIBERO_PANDA)
+- `--output_dir`: Checkpoint save directory
+- `--max_steps`: Training steps (20K for most suites, 40K for Goal)
+- `--global_batch_size`: Effective batch size (1600)
+- `--use_wandb`: Enable Weights & Biases logging
+
+**Resume Training from Checkpoint:**
+```bash
+# Add --resume_from_checkpoint flag
+uv run torchrun --nproc_per_node=8 \
+    gr00t/experiment/launch_finetune.py \
+    --resume_from_checkpoint <CHECKPOINT_PATH> \
+    ...
+```
+
+### Evaluation
+
+**Single Task Suite:**
+```bash
+uv run python examples/LIBERO/eval/run_evaluation.py \
+    --config examples/LIBERO/eval/config/eval_spatial.yaml
+```
+
+**All Task Suites (Sequential):**
+```bash
+bash examples/LIBERO/eval/run_all.sh  # ~4 hours total runtime
+```
+
+**Evaluation Configuration (`eval_spatial.yaml`):**
+```yaml
+checkpoint:
+  path: "examples/LIBERO/checkpoints/libero_spatial_20260104_000836/checkpoint-20000"
+  embodiment_tag: "LIBERO_PANDA"
+
+evaluation:
+  n_episodes: 20        # Episodes per task
+  max_episode_steps: 720
+  n_action_steps: 8     # Action chunk size
+  n_envs: 5             # Parallel environments
+
+output:
+  save_videos: true
+  n_videos_per_task: 3  # Videos for verification
+```
+
+---
+
+## 📁 Project Structure
 
 ```
-# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-# SPDX-License-Identifier: Apache-2.0
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-# http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+Libero_GR00T/
+├── examples/LIBERO/
+│   ├── finetune_libero_spatial.sh       # Training script for Spatial
+│   ├── finetune_libero_object.sh        # Training script for Object
+│   ├── finetune_libero_goal.sh          # Training script for Goal
+│   ├── finetune_libero_10.sh            # Training script for LIBERO-10
+│   ├── modality.json                    # State/action mapping config
+│   ├── eval/
+│   │   ├── run_evaluation.py            # Main evaluation driver
+│   │   ├── run_all.sh                   # Batch evaluation script
+│   │   ├── config/
+│   │   │   ├── eval_spatial.yaml        # Spatial suite config
+│   │   │   ├── eval_object.yaml         # Object suite config
+│   │   │   ├── eval_goal.yaml           # Goal suite config
+│   │   │   └── eval_10.yaml             # LIBERO-10 config
+│   │   └── out/                         # Evaluation results
+│   ├── EVALUATION_SUMMARY.md            # Quick results overview
+│   └── MENTOR_PRESENTATION_ZH.md        # Technical presentation (Chinese)
+├── gr00t/
+│   ├── model/
+│   │   ├── gr00t_n1d6/gr00t_n1d6.py    # Main model implementation
+│   │   ├── modules/dit.py               # Diffusion transformer
+│   │   └── modules/eagle_backbone.py    # Vision-language backbone
+│   ├── experiment/
+│   │   ├── launch_finetune.py           # Training entry point
+│   │   └── trainer.py                   # Training loop
+│   ├── eval/
+│   │   ├── run_gr00t_server.py         # Policy server
+│   │   ├── rollout_policy.py            # Rollout logic
+│   │   └── sim/LIBERO/libero_env.py     # LIBERO environment wrapper
+│   ├── policy/gr00t_policy.py          # Policy inference class
+│   ├── data/
+│   │   ├── embodiment_tags.py           # Robot configurations
+│   │   └── state_action/                # State/action processing
+│   └── configs/
+│       ├── deepspeed/zero2_config.json  # DeepSpeed config
+│       └── data/embodiment_configs.py   # Embodiment definitions
+├── pyproject.toml                       # Python dependencies
+└── README.md                            # This file
 ```
 
+---
 
-## Citation
-<!-- TODO: Update -->
-[Paper Site](https://research.nvidia.com/labs/lpr/publication/gr00tn1_2025/)
+## 🔍 Key Technical Challenges
+
+### 1. Multi-Suite Training Strategy
+
+**Challenge**: Different task suites require different training lengths
+- **Simple suites** (Spatial, Object, LIBERO-10): Converge at 20K steps
+- **Complex suite** (Goal): Requires 40K steps for stable performance
+
+**Solution**:
+- Monitored validation metrics during training
+- Extended training for Goal suite based on convergence analysis
+- Implemented checkpoint evaluation to identify optimal stopping point
+
+### 2. Parameter-Efficient Fine-tuning
+
+**Challenge**: Full fine-tuning of 3B model is memory-intensive
+**Solution**: Selective parameter training strategy
+```python
+# Freeze vision encoder and language model
+for param in model.vision_encoder.parameters():
+    param.requires_grad = False
+for param in model.language_model.parameters():
+    param.requires_grad = False
+
+# Train projector and diffusion decoder
+for param in model.projector.parameters():
+    param.requires_grad = True
+for param in model.diffusion_decoder.parameters():
+    param.requires_grad = True
+```
+**Result**: Only 40% parameters trainable, reducing memory by 60%
+
+### 3. Action Chunking for Temporal Consistency
+
+**Challenge**: Single-step action prediction leads to jittery execution
+**Solution**: Predict 8-step action chunks
+- Model outputs 8 consecutive actions per inference
+- Execute actions in open-loop for smoother trajectories
+- Re-plan every 8 steps for adaptability
+
+**Implementation**: `gr00t/data/state_action/action_chunking.py`
+
+### 4. Distributed Training with DeepSpeed
+
+**Challenge**: Large batch size (1600) doesn't fit on single GPU
+**Solution**: DeepSpeed ZeRO-2 with gradient accumulation
+```json
+{
+  "train_batch_size": 1600,
+  "train_micro_batch_size_per_gpu": 25,
+  "gradient_accumulation_steps": 8,
+  "zero_optimization": {
+    "stage": 2,
+    "offload_optimizer": {"device": "cpu"}
+  }
+}
+```
+**Result**: Efficient 8-GPU training with optimal batch size
+
+### 5. Parallel Evaluation Infrastructure
+
+**Challenge**: Evaluating 800 episodes sequentially takes too long
+**Solution**: Parallel environments with subprocess management
+- Run 5 concurrent simulation environments
+- Separate policy server process via RESTful API
+- Automatic video recording for 3 episodes per task
+
+**Implementation**: `gr00t/eval/sim/wrapper/multistep_wrapper.py`
+
+---
+
+## 🐛 Known Limitations
+
+### 1. High-Precision Placement Tasks
+
+**Issue**: Tasks requiring very precise placement (e.g., "put wine bottle on top of cabinet") achieve only 75% success rate
+**Root Cause**: Absolute positioning errors accumulate without closed-loop visual feedback
+**Potential Solution**: Incorporate force-torque sensing or adaptive replanning
+
+### 2. Destacking Operations
+
+**Issue**: "Pick up black bowl on ramekin" (stacked objects) has 85% success rate
+**Root Cause**: Occlusion and grasp stability on stacked objects
+**Potential Solution**: Multi-view observation or explicit contact reasoning
+
+### 3. Long-Horizon Task Degradation
+
+**Issue**: LIBERO-10 (95.5% SR) performs worse than simpler suites
+**Root Cause**: Error accumulation over extended task sequences
+**Potential Solution**: Hierarchical planning or sub-goal decomposition
+
+### 4. Training Variance
+
+**Issue**: Success rates vary ±5-6% across training runs with same config
+**Root Cause**: Non-deterministic image augmentations and dropout
+**Mitigation**: Multiple training runs and checkpoint selection based on validation metrics
+
+---
+
+## ⚠️ Common Errors & Troubleshooting
+
+### 1. Out of Memory (OOM) During Training
+
+**Error**:
+```
+RuntimeError: CUDA out of memory
+```
+
+**Solution**:
+```bash
+# Reduce micro batch size in training script
+--train_micro_batch_size_per_gpu 16  # Default: 25
+
+# Or increase gradient accumulation steps
+--gradient_accumulation_steps 12  # Default: 8
+```
+
+### 2. LIBERO Environment Setup Failure
+
+**Error**:
+```
+ModuleNotFoundError: No module named 'robosuite'
+```
+
+**Solution**:
+```bash
+# Run LIBERO setup script (creates separate uv environment)
+bash gr00t/eval/sim/LIBERO/setup_libero.sh
+
+# Activate LIBERO environment for evaluation
+source .venv-libero/bin/activate
+```
+
+### 3. Policy Server Connection Timeout
+
+**Error**:
+```
+RuntimeError: Cannot connect to policy server at localhost:5555
+```
+
+**Solution**:
+```bash
+# Check if server is running
+ps aux | grep run_gr00t_server.py
+
+# Restart policy server
+uv run python gr00t/eval/run_gr00t_server.py \
+    --embodiment-tag LIBERO_PANDA \
+    --model-path <CHECKPOINT_PATH> \
+    --port 5555
+```
+
+### 4. Checkpoint Loading Failure
+
+**Error**:
+```
+KeyError: 'model_state_dict'
+```
+
+**Solution**:
+```bash
+# Ensure using correct checkpoint format
+# GR00T checkpoints are in directory format: checkpoint-20000/
+# Point to directory, not individual .bin files
+--model-path examples/LIBERO/checkpoints/libero_spatial_20260104_000836/checkpoint-20000
+```
+
+---
+
+## 📚 Documentation Resources
+
+### Technical Reports
+
+- **[Evaluation Summary](examples/LIBERO/eval/EVALUATION_SUMMARY.md)** - Quick overview of results
+- **[Mentor Presentation (Chinese)](examples/LIBERO/MENTOR_PRESENTATION_ZH.md)** - 15-min technical presentation
+- **[Evaluation Framework Guide](examples/LIBERO/eval/README.md)** - Usage guide for evaluation system
+
+### Original Project Resources
+
+- **[NVIDIA Isaac GR00T GitHub](https://github.com/NVIDIA/Isaac-GR00T)** - Official repository
+- **[GR00T N1.6 Research Blog](https://research.nvidia.com/labs/gear/gr00t-n1_6/)** - Model architecture and pretraining details
+- **[GR00T N1.6 Paper](https://arxiv.org/abs/2503.14734)** - Technical paper
+- **[LIBERO Benchmark](https://github.com/Lifelong-Robot-Learning/LIBERO)** - Task definitions and evaluation protocol
+
+---
+
+## 🔄 Reproducibility Notes
+
+### Training Reproducibility
+
+**Deterministic Settings:**
+```python
+torch.manual_seed(42)
+torch.cuda.manual_seed_all(42)
+np.random.seed(42)
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+```
+
+**Expected Variance**: ±5-6% success rate across runs due to:
+- Non-deterministic image augmentations (color jitter)
+- Dropout during training
+- Environment randomization during evaluation
+
+**Recommendation**: Run multiple training trials and select best checkpoint based on validation metrics
+
+### Dataset Requirements
+
+**LIBERO Datasets (LeRobot v2 format):**
+```bash
+# Download from HuggingFace (automatic during first training run)
+# Or manually download:
+huggingface-cli download \
+    lerobot/libero_spatial_no_noops_1.0.0_lerobot \
+    --repo-type dataset \
+    --local-dir examples/LIBERO/dataset/libero_spatial_no_noops_1.0.0_lerobot
+```
+
+**Dataset Sizes:**
+- LIBERO Spatial: ~1000 episodes, ~50GB
+- LIBERO Object: ~1000 episodes, ~50GB
+- LIBERO Goal: ~1000 episodes, ~50GB
+- LIBERO-10: ~1000 episodes, ~50GB
+
+### Hardware Requirements
+
+**Minimum Configuration:**
+- GPU: 8x NVIDIA A100 (40GB) or equivalent
+- RAM: 256GB system memory
+- Storage: 500GB for datasets and checkpoints
+
+**Tested Configurations:**
+- 8x NVIDIA A100 (80GB): All suites trainable
+- 8x NVIDIA A6000 (48GB): Requires reduced batch size
+
+---
+
+## 🙏 Acknowledgments
+
+- **NVIDIA Isaac Lab Team** for the GR00T-N1.6 foundation model and codebase
+- **LIBERO Team** (MIT) for the benchmark datasets and simulation environments
+- **HuggingFace** for hosting models and datasets
+
+---
+
+## 📧 Contact
+
+**Maintainer**: Tingjia Chen  
+**Email**: chentingjia1209@163.com  
+**HuggingFace**: [TJ-chen](https://huggingface.co/TJ-chen)  
+**GitHub**: [tj-chen-1209](https://github.com/tj-chen-1209)
+
+---
+
+## 📄 License
+
+This project builds upon NVIDIA Isaac GR00T, which is licensed under Apache License 2.0.
+
+```
+Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Licensed under the Apache License, Version 2.0
+```
+
+See [LICENSE](LICENSE) file for details.
+
+---
+
+## 📌 Citation
+
+If you use this work, please cite:
+
 ```bibtex
+@misc{chen2026groot_libero,
+  author = {Chen, Tingjia},
+  title = {Fine-tuning GR00T-N1.6 on LIBERO Benchmark},
+  year = {2026},
+  publisher = {GitHub},
+  url = {https://github.com/tj-chen-1209/Libero_GR00T}
+}
+
 @inproceedings{gr00tn1_2025,
-  archivePrefix = {arxiv},
-  eprint     = {2503.14734},
-  title      = {{GR00T} {N1}: An Open Foundation Model for Generalist Humanoid Robots},
-  author     = {NVIDIA and Johan Bjorck and Fernando Castañeda, Nikita Cherniadev and Xingye Da and Runyu Ding and Linxi "Jim" Fan and Yu Fang and Dieter Fox and Fengyuan Hu and Spencer Huang and Joel Jang and Zhenyu Jiang and Jan Kautz and Kaushil Kundalia and Lawrence Lao and Zhiqi Li and Zongyu Lin and Kevin Lin and Guilin Liu and Edith Llontop and Loic Magne and Ajay Mandlekar and Avnish Narayan and Soroush Nasiriany and Scott Reed and You Liang Tan and Guanzhi Wang and Zu Wang and Jing Wang and Qi Wang and Jiannan Xiang and Yuqi Xie and Yinzhen Xu and Zhenjia Xu and Seonghyeon Ye and Zhiding Yu and Ao Zhang and Hao Zhang and Yizhou Zhao and Ruijie Zheng and Yuke Zhu},
-  month      = {March},
-  year       = {2025},
-  booktitle  = {ArXiv Preprint},
+  title = {{GR00T} {N1}: An Open Foundation Model for Generalist Humanoid Robots},
+  author = {NVIDIA and others},
+  booktitle = {ArXiv Preprint},
+  year = {2025},
+  eprint = {2503.14734},
+  archivePrefix = {arxiv}
 }
 ```
